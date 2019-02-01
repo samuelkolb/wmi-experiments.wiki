@@ -38,16 +38,16 @@ We use the click graph example to compare various WMI solvers and, therefore, we
 
 **Weight function**
 
-    w(sim_i) = beta(sa)
-             = [sa >= 0][sa <= 1]
+    w(s_i) = beta(sa)
+           = [sa >= 0][sa <= 1]
 
     w(cl_i0) = beta(b_i0)
-              = [b_i0 >= 0][b_i0 <= 1]
+             = [b_i0 >= 0][b_i0 <= 1]
 
-    w(cl_i1) = ite(sim_i, beta(b_i0), beta(b_i1))
-             = ite(sim_i, [b_i0 >= 0][b_i0 <= 1], [b_i1 >= 0][b_i1 <= 1])
+    w(cl_i1) = ite(s_i, beta(b_i0), beta(b_i1))
+             = ite(s_i, [b_i0 >= 0][b_i0 <= 1], [b_i1 >= 0][b_i1 <= 1])
 
-    w = AND(w(sim_i) * w(cl_i0) * w(cl_i1) for i=0, ..., 1
+    w = AND(w(s_i) * w(cl_i0) * w(cl_i1) for i=0, ..., 1
 
 **Task**
 
