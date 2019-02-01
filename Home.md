@@ -1,4 +1,4 @@
 # WMI Experiment
 This wiki gives an overview of the available experiments.
 
-- [Click graph](Click Graph)
+- [Click graph](Click graph)
