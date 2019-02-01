@@ -29,11 +29,11 @@ We use the click graph example to compare various WMI solvers and, therefore, we
 **Variables**
 
     Real: sa (=similarityAll), b_ij (=b(i, j)), i=0, ..., n
-    Bool: sim_i (=sim(i)), cl_ij (=cl(i, j)), clicks_ij (=clicks(i, j)), i=0, ..., n
+    Bool: s_i (=sim(i)), cl_ij (=cl(i, j)), c_ij (=clicks(i, j)), i=0, ..., n
 
 **Support**
 
-    s = AND((cl_i0 <=> c_i0) & (cl_i1 <=> c_i1 & s_i | c_i1 & ~s_i) for i=0, ..., n)
+    s = AND((cl_i0 <=> c_i0) & (cl_i1 <=> c_i0 & s_i | c_i1 & ~s_i) for i=0, ..., n)
 
 **Weight function**
 
