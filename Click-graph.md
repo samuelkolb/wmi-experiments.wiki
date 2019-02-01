@@ -33,8 +33,8 @@ We use the click graph example to compare various WMI solvers and, therefore, we
 
 **Support**
 
-    s = (cl_i0 <=> clicks_i0)
-        & (cl_i1 <=> click_i1 & sim_i | clicks_i1 & ~sim_i)
+    s = (cl_i0 <=> c_i0)
+        & (cl_i1 <=> c_i1 & sim_i | c_i1 & ~sim_i)
 
 **Weight function**
 
@@ -51,7 +51,7 @@ We use the click graph example to compare various WMI solvers and, therefore, we
 
 **Task**
 
-    WMI(s, w | sa, b_ij, cl_ij, clicks_ij)
+    WMI(s, w | sa, b_ij, cl_ij, c_ij)
 
 **References**
 
