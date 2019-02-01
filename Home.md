@@ -1,1 +1,4 @@
-Welcome to the wmi-experiments wiki!
+# WMI Experiment
+This wiki gives an overview of the available experiments.
+
+- [Click graph](Click Graph)
