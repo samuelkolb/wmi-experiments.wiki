@@ -33,20 +33,20 @@ We use the click graph example to compare various WMI solvers and, therefore, we
 
 **Support**
 
-    s = AND((cl_i0 <=> c_i0) & (cl_i1 <=> c_i0 & s_i | c_i1 & ~s_i) for i=0, ..., n)
+    s = AND((cl_i0 <=> c_i0 & aux_i0) & (cl_i1 <=> (c_i1 & s_i & aux_i0) | (c_i1 & ~s_i & aux_i1)) for i=0, ..., n)
 
 **Weight function**
 
     w(s_i) = beta(sa)
            = [sa >= 0][sa <= 1]
 
-    w(cl_i0) = beta(b_i0)
-             = [b_i0 >= 0][b_i0 <= 1]
+    w(aux_i0) = beta(b_i0)
+              = [b_i0 >= 0][b_i0 <= 1]
 
-    w(cl_i1) = ite(s_i, beta(b_i0), beta(b_i1))
-             = ite(s_i, [b_i0 >= 0][b_i0 <= 1], [b_i1 >= 0][b_i1 <= 1])
+    w(aux_i1) = beta(b_i1)
+              = [b_i1 >= 0][b_i1 <= 1]
 
-    w = AND(w(s_i) * w(cl_i0) * w(cl_i1) for i=0, ..., 1)
+    w = AND(w(s_i) * w(aux_i0) * w(aux_i1) for i=0, ..., 1)
 
 **Task**
 
