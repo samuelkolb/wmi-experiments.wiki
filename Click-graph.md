@@ -29,7 +29,7 @@ We use the click graph example to compare various WMI solvers and, therefore, we
 **Variables**
 
     Real: sa (=similarityAll), b_ij (=b(i, j)), i=0, ..., n
-    Bool: s_i (=sim(i)), cl_ij (=cl(i, j)), c_ij (=clicks(i, j)), i=0, ..., n
+    Bool: s_i (=sim(i)), cl_ij (=cl(i, j)), c_ij (=clicks(i, j)), aux_ij, i=0, ..., n
 
 **Support**
 
@@ -37,20 +37,15 @@ We use the click graph example to compare various WMI solvers and, therefore, we
 
 **Weight function**
 
-    w(s_i) = beta(sa)
-           = [sa >= 0][sa <= 1]
-
-    w(aux_i0) = beta(b_i0)
-              = [b_i0 >= 0][b_i0 <= 1]
-
-    w(aux_i1) = beta(b_i1)
-              = [b_i1 >= 0][b_i1 <= 1]
+    w(s_i) = beta(sa) = [sa >= 0][sa <= 1]
+    w(aux_i0) = beta(b_i0) = [b_i0 >= 0][b_i0 <= 1]
+    w(aux_i1) = beta(b_i1) = [b_i1 >= 0][b_i1 <= 1]
 
     w = AND(w(s_i) * w(aux_i0) * w(aux_i1) for i=0, ..., 1)
 
 **Task**
 
-    WMI(s, w | sa, b_ij, cl_ij, c_ij)
+    WMI(s, w | sa, b_ij, cl_ij, c_ij, aux_ij for i=0, ..., 1, j=0, 1)
 
 **References**
 
