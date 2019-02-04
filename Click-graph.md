@@ -28,24 +28,23 @@ We use the click graph example to compare various WMI solvers and, therefore, we
 
 **Variables**
 
-    Real: sa (=similarityAll), b_ij (=b(i, j)), i=0, ..., n
-    Bool: s_i (=sim(i)), cl_ij (=cl(i, j)), c_ij (=clicks(i, j)), aux_ij, i=0, ..., n
+    Real: sim_x (=similarityAll), w_b_x_i_j (=b(i, j)), i=0, ..., n, j=0, 1
+    Bool: sim_i (=sim(i)), b_i_j, cl_i_j (=cl(i, j)), i=0, ..., n, j=0, 1
 
 **Support**
 
-    s = AND((cl_i0 <=> c_i0 & aux_i0) & (cl_i1 <=> (c_i1 & s_i & aux_i0) | (c_i1 & ~s_i & aux_i1)) for i=0, ..., n)
+    s = AND((cl_i_0 <=> c_i_0 & b_i_0)
+            & (cl_i_1 <=> (sim_i & b_i_0) | (~sim_i & b_i_1))
+            for i=0, ..., n)
 
 **Weight function**
 
-    w(s_i) = beta(sa) = [sa >= 0][sa <= 1]
-    w(aux_i0) = beta(b_i0) = [b_i0 >= 0][b_i0 <= 1]
-    w(aux_i1) = beta(b_i1) = [b_i1 >= 0][b_i1 <= 1]
+    w_sim_x = beta(sa) = [sim_x >= 0][sim_x <= 1]  # Beta / Uniform
+    w(sim_i) = [sim_i] * sim_x + [~sim_i] * (1 - sim_x)  # Bernoulli
+    w_b_x_i_j = beta(b_x_i_j) = [b_x_i_j >= 0][b_x_i_j <= 1]  # Beta / Uniform
+    w(b_i_j) = [b_i_j] * b_x_i_j + [~b_i_j] * (1 - b_x_i_j)   # Bernoulli
 
-    w = AND(w(s_i) * w(aux_i0) * w(aux_i1) for i=0, ..., 1)
-
-**Task**
-
-    WMI(s, w | sa, b_ij, cl_ij, c_ij, aux_ij for i=0, ..., 1, j=0, 1)
+    w = w_sim_x * PROD(w(sim_i) * PROD(w_b_x_i_j * w(b_i_j) for j=0, 1) for i=1, ..., n)
 
 **References**
 
