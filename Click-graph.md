@@ -24,7 +24,7 @@ It models various pairs of clicks, where the similarity between the pair dictate
     :-free(similarityAll).
     query(density(similarityAll)).
 
-We use the click graph example to compare various WMI solvers and, therefore, we have translated the example to a WMI problem.
+We use the click graph example to compare various WMI solvers and, therefore, we have translated the example to a WMI problem ([source](https://github.com/samuelkolb/wmi-experiments/blob/7a40876af0d7b223b7c7cbc11b7e3b8054019baf/src/benchmark.py#L88)).
 
 **Variables**
 
